@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0f1419"/>
+<link rel="manifest" href="../manifest.webmanifest"/>
+<link rel="icon" href="../icons/icon-192.png"/>
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"/>
+<title>Quizlet sõnakaardid · Kodakondsuse eksam</title>
+<style>
+/* Same tokens, font and components as ../index.html */
+:root{
+  --bg:#0f1419;--card:#1a222d;--fg:#e8eef6;--muted:#8b9bb0;
+  --accent:#3d8bfd;--ok:#2ecc71;--bad:#e74c3c;--warn:#f0b429;--line:#2a3544;
+  --pad:max(16px,env(safe-area-inset-left));
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);
+  min-height:100dvh;padding:12px var(--pad) calc(24px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:10px}
+h1{font-size:1.05rem;margin:0;font-weight:650}
+a.brand-home{color:inherit;text-decoration:none}
+a.brand-home:hover{opacity:.85}
+a.brand-home:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.banner{font-size:.8rem;color:var(--muted);margin-bottom:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:1rem;margin:0 0 4px;font-weight:650}
+.card p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+a.nav,a.tool{
+  appearance:none;display:block;flex:1;min-width:130px;border-radius:12px;padding:12px 16px;
+  font-size:.95rem;text-align:center;text-decoration:none;cursor:pointer}
+a.nav{background:var(--accent);color:var(--fg);font-weight:600;border:1px solid transparent}
+a.tool{background:transparent;color:var(--muted);border:1px solid var(--line)}
+a.nav:active,a.tool:active{transform:scale(.98)}
+a.linkish{display:block;border:1px solid var(--line);background:transparent;color:var(--accent);
+  border-radius:10px;padding:10px 12px;font-size:.9rem;text-align:center;text-decoration:none;margin-top:8px}
+.block-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.count{font-size:.8rem;color:var(--muted);white-space:nowrap}
+details.preview{margin:12px 0 0;border:1px solid var(--line);border-radius:10px;padding:0 10px 8px;background:#0f141b}
+details.preview > summary{cursor:pointer;list-style:none;padding:10px 2px;font-weight:600;font-size:.9rem;color:var(--accent);user-select:none}
+details.preview > summary::-webkit-details-marker{display:none}
+details.preview > summary::before{content:'▸ ';color:var(--muted)}
+details.preview[open] > summary::before{content:'▾ '}
+.terms{list-style:none;margin:0;padding:0}
+.terms li{padding:7px 2px;border-bottom:1px solid var(--line);font-size:.88rem;line-height:1.4}
+.terms li:last-child{border-bottom:none}
+.terms .et{font-weight:600}
+.terms .ru{color:var(--muted)}
+.terms .ex{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.howto ol{margin:6px 0 0;padding-left:20px;font-size:.9rem;line-height:1.5}
+.howto li{margin:3px 0}
+.howto b{font-weight:600}
+code{font:12px/1.4 ui-monospace,Menlo,monospace;background:#121820;border-radius:6px;padding:1px 5px}
+.site-foot{margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line);
+  font-size:.72rem;color:var(--muted);line-height:1.5;text-align:center}
+.site-foot a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.site-foot a:hover{color:var(--fg)}
+.site-foot .sep{opacity:.5;margin:0 .35em}
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="../index.html" class="brand-home" title="Avaleht">Kodakondsuse eksam</a></h1>
+</header>
+<div class="banner">Quizlet sõnakaardid · eesti → vene · 540 kaarti 4 eksamiploki kaupa, ilma kordusteta</div>
+
+<a class="linkish" href="../index.html" style="margin:0 0 12px">← Tagasi harjutama</a>
+
+<div id="blocks"></div>
+
+<section class="card howto">
+  <h2>Kuidas importida oma Quizleti komplekti</h2>
+  <p class="small muted">Valmis komplektid avanevad nupust „Ava Quizletis”. Oma koopia tegemiseks:</p>
+  <ol>
+    <li>Ava <a href="https://quizlet.com/" target="_blank" rel="noopener" style="color:var(--accent)">Quizlet</a> ja loo uus kaardikomplekt.</li>
+    <li>Vajuta <b>Import</b>.</li>
+    <li>Laadi alla ploki <code>.txt</code> fail, kopeeri kogu sisu ja kleebi impordiväljale.</li>
+    <li>Termini ja definitsiooni vahel: <b>Tab</b>. Kaartide vahel: <b>uus rida</b>.</li>
+    <li>Kontrolli kaartide arvu eelvaates ja vajuta <b>Import</b>.</li>
+    <li>Termini keel <b>eesti</b>, definitsiooni keel <b>vene</b>. Salvesta.</li>
+  </ol>
+</section>
+
+<footer class="site-foot">
+  <a href="../index.html">Harjutamine</a>
+  <span class="sep">·</span>
+  <a href="https://github.com/upyrj/eesti-kodakondsuse-eksam/tree/main/quizlet" target="_blank" rel="noopener">Failid GitHubis</a>
+  <br>
+  Kaardid on tehtud õppepanga põhjal. Ametlikke sõnastusi kontrolli põhiseadusest, kodakondsuse seadusest ja Harno materjalidest.
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var BLOCKS = [
+    { id:'block-1', n:1, title:'Riigikorralduse alused', sub:'riigikord · PS I, III', count:96,
+      file:'block-1-riigikord.txt',
+      quizlet:'https://quizlet.com/1238200473/%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D1%8B-%D0%B3%D0%BE%D1%81%D1%81%D1%82%D1%80%D0%BE%D1%8F-riigikord-flash-cards/' },
+    { id:'block-2', n:2, title:'Põhiõigused, vabadused ja kohustused', sub:'õigused · PS II', count:169,
+      file:'block-2-oigused.txt',
+      quizlet:'https://quizlet.com/1238200564/%D0%BE%D1%81%D0%BD%D0%BE%D0%B2%D0%BD%D1%8B%D0%B5-%D0%BF%D1%80%D0%B0%D0%B2%D0%B0-%D1%81%D0%B2%D0%BE%D0%B1%D0%BE%D0%B4%D1%8B-%D0%B8-%D0%BE%D0%B1%D1%8F%D0%B7%D0%B0%D0%BD%D0%BD%D0%BE%D1%81%D1%82%D0%B8-oigused-flash-cards/' },
+    { id:'block-3', n:3, title:'Riigiorganid ja kohtud', sub:'organid · PS IV–XIII', count:156,
+      file:'block-3-organid.txt',
+      quizlet:'https://quizlet.com/1238200676/%D0%BE%D1%80%D0%B3%D0%B0%D0%BD%D1%8B-%D0%B2%D0%BB%D0%B0%D1%81%D1%82%D0%B8-%D0%B8-%D1%81%D1%83%D0%B4%D1%8B-organid-flash-cards/' },
+    { id:'block-4', n:4, title:'Kodakondsuse seadus', sub:'kodakondsuse saamine ja kaotamine · KodS', count:119,
+      file:'block-4-kodakondsus.txt',
+      quizlet:'https://quizlet.com/1238200743/%D0%B7%D0%B0%D0%BA%D0%BE%D0%BD-%D0%BE-%D0%B3%D1%80%D0%B0%D0%B6%D0%B4%D0%B0%D0%BD%D1%81%D1%82%D0%B2%D0%B5-kodakondsuse-saamine-kaotamine-flash-cards/' }
+  ];
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  // Each line: "term • example<TAB>translation • example translation"
+  function renderTerms(text){
+    var items = text.split('\n').filter(Boolean).map(function(line){
+      var parts = line.split('\t');
+      var et = (parts[0] || '').split(' • ');
+      var ru = (parts[1] || '').split(' • ');
+      return '<li><span class="et">' + esc(et[0]) + '</span> <span class="ru">· ' + esc(ru[0]) + '</span>'
+        + (et[1] ? '<span class="ex">' + esc(et.slice(1).join(' • ')) + '</span>' : '')
+        + '</li>';
+    });
+    return '<ul class="terms">' + items.join('') + '</ul>';
+  }
+
+  var host = document.getElementById('blocks');
+  host.innerHTML = BLOCKS.map(function(b){
+    return '<section class="card" id="' + b.id + '">'
+      + '<div class="block-head"><h2>' + b.n + '. ' + esc(b.title) + '</h2>'
+      + '<span class="count">' + b.count + ' kaarti</span></div>'
+      + '<p class="small muted">' + esc(b.sub) + '</p>'
+      + '<div class="row">'
+      + '<a class="nav" href="' + b.quizlet + '" target="_blank" rel="noopener">Ava Quizletis ↗</a>'
+      + '<a class="tool" href="' + b.file + '" download>Laadi alla .txt</a>'
+      + '</div>'
+      + '<details class="preview" data-file="' + b.file + '"><summary>Vaata sõnu</summary>'
+      + '<div class="terms-host small muted">Laadin…</div></details>'
+      + '</section>';
+  }).join('');
+
+  host.querySelectorAll('details.preview').forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if(!d.open || d.dataset.loaded) return;
+      d.dataset.loaded = '1';
+      var box = d.querySelector('.terms-host');
+      fetch(d.dataset.file).then(function(r){
+        if(!r.ok) throw new Error(r.status);
+        return r.text();
+      }).then(function(t){
+        box.className = 'terms-host';
+        box.innerHTML = renderTerms(t);
+      }).catch(function(){
+        box.textContent = 'Sõnu ei õnnestunud laadida. Ava .txt fail otse.';
+      });
+    });
+  });
+
+  // Open a block from a #block-N link.
+  var sec = location.hash && document.getElementById(location.hash.slice(1));
+  var target = sec && sec.querySelector('details.preview');
+  if(target){ target.open = true; sec.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>
