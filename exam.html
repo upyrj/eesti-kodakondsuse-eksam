@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="et">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
 <meta name="theme-color" content="#0f1419"/>
 <link rel="icon" href="icons/icon-192.png"/>
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"/>
-<title>Пробный экзамен · 24 вопроса · Kodakondsuse eksam</title>
+<title>Proovieksam · 24 küsimust · Kodakondsuse eksam</title>
 <style>
 :root{
   --bg:#0f1419;
@@ -301,14 +301,14 @@ button.choice:disabled{cursor:default}
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <h1><a href="#home" id="brandLink">Пробный экзамен · 24 вопроса</a></h1>
+      <h1><a href="#home" id="brandLink">Proovieksam · 24 küsimust</a></h1>
       <div class="sub">Eesti Vabariigi põhiseaduse ja kodakondsuse seaduse tundmise eksam</div>
     </div>
     <div class="top-links">
-      <a class="top-link" href="index.html">← Тренажёр (525)</a>
-      <a class="top-link" href="index.html#spikker" target="_blank" rel="noopener">Шпаргалка</a>
-      <a class="top-link" href="https://www.riigiteataja.ee/akt/PS" target="_blank" rel="noopener" title="Конституция Эстонии">PS ↗</a>
-      <a class="top-link" href="https://www.riigiteataja.ee/akt/126062025008" target="_blank" rel="noopener" title="Закон о гражданстве">KodS ↗</a>
+      <a class="top-link" href="index.html">← Harjutamine (525)</a>
+      <a class="top-link" href="index.html#spikker" target="_blank" rel="noopener">Špikker</a>
+      <a class="top-link" href="https://www.riigiteataja.ee/akt/PS" target="_blank" rel="noopener" title="Eesti Vabariigi põhiseadus">PS ↗</a>
+      <a class="top-link" href="https://www.riigiteataja.ee/akt/126062025008" target="_blank" rel="noopener" title="Kodakondsuse seadus">KodS ↗</a>
     </div>
   </header>
 
@@ -316,78 +316,78 @@ button.choice:disabled{cursor:default}
   <main id="viewHome">
     <div id="resumeBanner" class="resume-banner hide">
       <div>
-        <div style="font-weight:700">Есть незавершённый экзамен</div>
+        <div style="font-weight:700">Sul on pooleli eksam</div>
         <div class="small muted" id="resumeInfo"></div>
       </div>
       <div class="row">
-        <button class="btn btn-primary btn-sm" id="resumeActiveBtn">Продолжить</button>
-        <button class="btn btn-ghost btn-sm" id="discardActiveBtn">Сбросить</button>
+        <button class="btn btn-primary btn-sm" id="resumeActiveBtn">Jätka</button>
+        <button class="btn btn-ghost btn-sm" id="discardActiveBtn">Kustuta</button>
       </div>
     </div>
 
     <section class="card">
       <div class="row between" style="margin-bottom:10px">
-        <h2 style="margin:0">Генератор экзамена</h2>
-        <span class="xs muted" id="bankInfo">Загрузка банка…</span>
+        <h2 style="margin:0">Eksami koostamine</h2>
+        <span class="xs muted" id="bankInfo">Küsimustepanka laaditakse…</span>
       </div>
 
       <div class="exam-rules">
-        <span class="rule-chip">Вопросов: <b>24</b></span>
-        <span class="rule-chip">Порог сдачи: <b>18 / 24 (75%)</b></span>
-        <span class="rule-chip">Время на Harno: <b>45 мин</b></span>
-        <span class="rule-chip">Вопросы: <b>ET</b> · разбор: <b>RU</b></span>
+        <span class="rule-chip">Küsimusi: <b>24</b></span>
+        <span class="rule-chip">Lävend: <b>18 / 24 (75%)</b></span>
+        <span class="rule-chip">Aeg Harno eksamil: <b>45 min</b></span>
+        <span class="rule-chip">Küsimused: <b>ET</b> · selgitus: <b>RU</b></span>
       </div>
 
       <div class="mode-grid" id="modeGrid">
         <button type="button" class="mode-opt active" data-mode="harno">
           <div class="m-title">
-            <span>Как на экзамене</span>
+            <span>Nagu eksamil</span>
             <span class="mode-badge">Harno</span>
           </div>
-          <div class="m-desc">4 блока по структуре Harno: госстрой (4), права (6), органы власти (7), гражданство (7). Приоритет новым вопросам.</div>
+          <div class="m-desc">4 plokki Harno struktuuri järgi: riigikord (4), õigused (6), riigiorganid (7), kodakondsus (7). Eelistab küsimusi, mida sa pole veel näinud.</div>
         </button>
         <button type="button" class="mode-opt" data-mode="random">
           <div class="m-title">
-            <span>Полный рандом</span>
+            <span>Täiesti juhuslik</span>
             <span class="mode-badge" id="badgeAll">525</span>
           </div>
-          <div class="m-desc">24 случайных вопроса из всего банка, включая пограничные и дополнительные.</div>
+          <div class="m-desc">24 juhuslikku küsimust kogu pangast, sh piiri- ja lisaküsimused.</div>
         </button>
         <button type="button" class="mode-opt" data-mode="weak">
           <div class="m-title">
-            <span>Слабые места</span>
+            <span>Nõrgad kohad</span>
             <span class="mode-badge" id="badgeWeak">0</span>
           </div>
-          <div class="m-desc">Сначала вопросы из прошлых ошибок, остальное добирается новыми вопросами до 24.</div>
+          <div class="m-desc">Kõigepealt varem valesti vastatud küsimused, ülejäänud täidetakse uutega kuni 24-ni.</div>
         </button>
       </div>
 
       <div class="opts-bar">
         <label class="toggle-label">
           <input type="checkbox" id="optTimed" checked/>
-          <span>Таймер 45 минут</span>
+          <span>Taimer 45 minutit</span>
         </label>
         <div class="row" style="gap:8px">
-          <span class="xs muted">Проверка:</span>
+          <span class="xs muted">Kontroll:</span>
           <div class="seg" id="styleSeg">
-            <button type="button" class="active" data-style="exam">В конце (как экзамен)</button>
-            <button type="button" data-style="practice">Сразу после ответа</button>
+            <button type="button" class="active" data-style="exam">Lõpus (nagu eksamil)</button>
+            <button type="button" data-style="practice">Kohe pärast vastust</button>
           </div>
         </div>
       </div>
 
-      <button class="btn btn-primary btn-lg" id="startExamBtn">Создать и начать экзамен (24 вопроса)</button>
+      <button class="btn btn-primary btn-lg" id="startExamBtn">Koosta ja alusta eksamit (24 küsimust)</button>
     </section>
 
     <!-- STATS & PROGRESS -->
     <section class="card" id="statsSection">
       <div class="row between" style="margin-bottom:12px">
-        <h2 style="margin:0">Прогресс и динамика</h2>
+        <h2 style="margin:0">Edenemine</h2>
         <div id="trendBadge"></div>
       </div>
 
       <div id="emptyStats" class="muted small" style="padding:10px 0">
-        Пока нет завершённых тестов. Пройди первый экзамен — здесь появится график результатов, статистика по 4 блокам и история всех попыток (всё хранится локально в браузере).
+        Lõpetatud teste veel pole. Tee esimene eksam ja siia ilmub tulemuste graafik, statistika 4 ploki kaupa ning kõigi katsete ajalugu (kõik salvestub ainult sinu brauserisse).
       </div>
 
       <div id="statsContent" class="hide">
@@ -395,30 +395,30 @@ button.choice:disabled{cursor:default}
 
         <div class="chart-box">
           <div class="chart-head">
-            <span class="small" style="font-weight:650">Баллы по тестам (из 24)</span>
+            <span class="small" style="font-weight:650">Punktid testide kaupa (24-st)</span>
             <div class="chart-legend">
-              <span><i class="dot" style="background:var(--ok)"></i> Сдан (≥18)</span>
-              <span><i class="dot" style="background:var(--bad)"></i> Не сдан</span>
-              <span><i class="dot" style="background:var(--warn)"></i> Скользящее среднее</span>
+              <span><i class="dot" style="background:var(--ok)"></i> Sooritatud (≥18)</span>
+              <span><i class="dot" style="background:var(--bad)"></i> Ei sooritatud</span>
+              <span><i class="dot" style="background:var(--warn)"></i> Libisev keskmine</span>
             </div>
           </div>
           <div id="chartWrap"></div>
-          <div class="xs muted" style="margin-top:4px">Нажми на любую точку графика или строку ниже, чтобы открыть подробный разбор того теста.</div>
+          <div class="xs muted" style="margin-top:4px">Klõpsa graafiku punktil või alloleval real, et avada selle testi analüüs.</div>
         </div>
 
         <div style="margin-bottom:16px">
-          <h3>Точность по 4 блокам экзамена</h3>
+          <h3>Täpsus eksami 4 ploki kaupa</h3>
           <div class="topic-list" id="topicStats"></div>
         </div>
 
         <div>
           <div class="row between" style="margin-bottom:8px">
-            <h3 style="margin:0">История тестов (<span id="histCount">0</span>)</h3>
+            <h3 style="margin:0">Testide ajalugu (<span id="histCount">0</span>)</h3>
             <div class="row" style="gap:6px">
-              <button class="btn btn-ghost btn-sm" id="exportBtn">Экспорт JSON</button>
-              <button class="btn btn-ghost btn-sm" id="importBtn">Импорт</button>
+              <button class="btn btn-ghost btn-sm" id="exportBtn">Ekspordi JSON</button>
+              <button class="btn btn-ghost btn-sm" id="importBtn">Impordi</button>
               <input type="file" id="importInput" class="hide" accept=".json,application/json"/>
-              <button class="btn btn-danger btn-sm" id="clearHistoryBtn">Очистить</button>
+              <button class="btn btn-danger btn-sm" id="clearHistoryBtn">Tühjenda</button>
             </div>
           </div>
           <div class="table-scroll">
@@ -426,11 +426,11 @@ button.choice:disabled{cursor:default}
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Дата</th>
-                  <th>Режим</th>
-                  <th class="num">Балл</th>
-                  <th>Статус</th>
-                  <th class="num">Время</th>
+                  <th>Kuupäev</th>
+                  <th>Režiim</th>
+                  <th class="num">Punktid</th>
+                  <th>Tulemus</th>
+                  <th class="num">Aeg</th>
                   <th class="num">Δ</th>
                   <th></th>
                 </tr>
@@ -448,21 +448,21 @@ button.choice:disabled{cursor:default}
     <div class="card">
       <div class="exam-header">
         <div>
-          <div style="font-weight:700" id="examTitle">Пробный экзамен</div>
-          <div class="xs muted" id="examProgressText">Отвечено: 0 из 24</div>
+          <div style="font-weight:700" id="examTitle">Proovieksam</div>
+          <div class="xs muted" id="examProgressText">Vastatud: 0 / 24</div>
         </div>
         <div class="row" style="gap:8px">
           <div class="timer-box" id="timerBox">⏱ <span id="timerText">45:00</span></div>
-          <button class="btn btn-ghost btn-sm" id="pauseBtn">Пауза</button>
-          <button class="btn btn-ok btn-sm" id="finishTopBtn">Сдать</button>
+          <button class="btn btn-ghost btn-sm" id="pauseBtn">Paus</button>
+          <button class="btn btn-ok btn-sm" id="finishTopBtn">Esita</button>
         </div>
       </div>
 
-      <div class="q-grid" id="qGrid" aria-label="Навигация по вопросам"></div>
+      <div class="q-grid" id="qGrid" aria-label="Küsimuste navigeerimine"></div>
 
       <div class="q-meta">
         <span id="qBlockBadge"></span>
-        <button class="btn btn-ghost btn-sm" id="flagBtn" type="button">☆ Пометить</button>
+        <button class="btn btn-ghost btn-sm" id="flagBtn" type="button">☆ Märgi</button>
       </div>
 
       <p class="q-stem" id="qStem"></p>
@@ -471,14 +471,14 @@ button.choice:disabled{cursor:default}
       <div id="practiceDebrief" class="debrief-box hide"></div>
 
       <div class="exam-nav">
-        <button class="btn btn-ghost" id="prevBtn">← Назад</button>
+        <button class="btn btn-ghost" id="prevBtn">← Tagasi</button>
         <div class="row" style="gap:8px">
-          <button class="btn btn-ghost btn-sm" id="exitExamBtn">На главную</button>
-          <button class="btn btn-primary" id="nextBtn">Дальше →</button>
-          <button class="btn btn-ok hide" id="submitBtn">Завершить и проверить</button>
+          <button class="btn btn-ghost btn-sm" id="exitExamBtn">Avalehele</button>
+          <button class="btn btn-primary" id="nextBtn">Edasi →</button>
+          <button class="btn btn-ok hide" id="submitBtn">Lõpeta ja kontrolli</button>
         </div>
       </div>
-      <div class="kb-hint">Клавиши: <b>1–4</b> выбор ответа · <b>← / →</b> навигация · <b>F</b> флажок</div>
+      <div class="kb-hint">Klahvid: <b>1–4</b> vastuse valik · <b>← / →</b> liikumine · <b>F</b> märgi</div>
     </div>
   </section>
 
@@ -488,44 +488,44 @@ button.choice:disabled{cursor:default}
 
     <section class="card">
       <div class="row between" style="margin-bottom:10px">
-        <h2 style="margin:0">Разбивка по блокам</h2>
+        <h2 style="margin:0">Tulemus plokkide kaupa</h2>
         <span class="xs muted" id="resultMeta"></span>
       </div>
       <div class="topic-list" id="resultTopics"></div>
 
       <div class="row stretch" style="margin-top:16px">
-        <button class="btn btn-primary" id="newExamFromResultBtn">Новый случайный экзамен (24)</button>
-        <button class="btn" id="weakExamFromResultBtn">Тест по слабым местам</button>
-        <button class="btn btn-ghost" id="backHomeBtn">К истории и графику</button>
+        <button class="btn btn-primary" id="newExamFromResultBtn">Uus juhuslik eksam (24)</button>
+        <button class="btn" id="weakExamFromResultBtn">Nõrkade kohtade test</button>
+        <button class="btn btn-ghost" id="backHomeBtn">Ajaloo ja graafiku juurde</button>
       </div>
     </section>
 
     <section class="card" style="padding:14px 16px">
       <div class="row between" style="margin-bottom:10px">
-        <h2 style="margin:0">Разбор вопросов</h2>
+        <h2 style="margin:0">Küsimuste analüüs</h2>
         <div class="seg" id="reviewFilterSeg">
-          <button type="button" data-filter="wrong">Ошибки (<span id="cntWrong">0</span>)</button>
-          <button type="button" data-filter="all">Все (24)</button>
-          <button type="button" data-filter="ok">Верные (<span id="cntOk">0</span>)</button>
+          <button type="button" data-filter="wrong">Vead (<span id="cntWrong">0</span>)</button>
+          <button type="button" data-filter="all">Kõik (24)</button>
+          <button type="button" data-filter="ok">Õiged (<span id="cntOk">0</span>)</button>
         </div>
       </div>
       <div id="reviewList"></div>
     </section>
   </section>
   <footer style="margin:18px 0 8px;padding-top:12px;border-top:1px solid var(--line);font-size:.74rem;color:var(--muted);line-height:1.5;text-align:center">
-    Учебный банк — не официальный продукт Harno и не синхронизируется с изменениями экзамена. Для реального экзамена сверяйтесь с <a href="https://www.riigiteataja.ee/akt/PS" target="_blank" rel="noopener">PS</a> и <a href="https://www.riigiteataja.ee/akt/126062025008" target="_blank" rel="noopener">KodS</a>.
+    Õppepank, mitte Harno ametlik toode, ja see ei ole eksami muudatustega sünkroonis. Päris eksamiks kontrolli <a href="https://www.riigiteataja.ee/akt/PS" target="_blank" rel="noopener">PS</a> ja <a href="https://www.riigiteataja.ee/akt/126062025008" target="_blank" rel="noopener">KodS</a>.
   </footer>
 </div>
 
 <!-- Pause Overlay -->
 <div id="pauseOverlay" class="overlay hide">
   <div class="modal">
-    <h2>Пауза</h2>
-    <p class="muted small" style="margin:0 0 18px">Вопросы скрыты, таймер остановлен.</p>
-    <button class="btn btn-primary btn-lg" id="resumeBtn">Продолжить экзамен</button>
+    <h2>Paus</h2>
+    <p class="muted small" style="margin:0 0 18px">Küsimused on peidetud, taimer on peatatud.</p>
+    <button class="btn btn-primary btn-lg" id="resumeBtn">Jätka eksamit</button>
     <div class="row stretch" style="margin-top:10px">
-      <button class="btn btn-ghost btn-sm" id="pauseHomeBtn">Сохранить и выйти</button>
-      <button class="btn btn-ok btn-sm" id="pauseFinishBtn">Сдать сейчас</button>
+      <button class="btn btn-ghost btn-sm" id="pauseHomeBtn">Salvesta ja välju</button>
+      <button class="btn btn-ok btn-sm" id="pauseFinishBtn">Esita kohe</button>
     </div>
   </div>
 </div>
@@ -533,11 +533,11 @@ button.choice:disabled{cursor:default}
 <!-- Submit confirm modal -->
 <div id="confirmOverlay" class="overlay hide">
   <div class="modal">
-    <h2>Завершить экзамен?</h2>
+    <h2>Lõpetada eksam?</h2>
     <p class="muted small" id="confirmText" style="margin:0 0 18px"></p>
     <div class="row stretch">
-      <button class="btn btn-ghost" id="confirmCancelBtn">Вернуться</button>
-      <button class="btn btn-primary" id="confirmSubmitBtn">Сдать и проверить</button>
+      <button class="btn btn-ghost" id="confirmCancelBtn">Tagasi</button>
+      <button class="btn btn-primary" id="confirmSubmitBtn">Esita ja kontrolli</button>
     </div>
   </div>
 </div>
@@ -566,24 +566,24 @@ button.choice:disabled{cursor:default}
   ];
 
   const BLOCK_META = [
-    { key: 'riigikord', label: '1. Основы госстроя (PS I, III)', topics: ['riigikord'] },
-    { key: 'õigused', label: '2. Права, свободы и обязанности (PS II)', topics: ['õigused'] },
-    { key: 'organid', label: '3. Органы власти и суды (PS IV–XIII)', topics: ['organid'] },
-    { key: 'kodakondsus', label: '4. Закон о гражданстве (KodS)', topics: ['kodakondsuse saamine', 'kodakondsuse kaotamine'] }
+    { key: 'riigikord', label: '1. Riigikorralduse alused (PS I, III)', topics: ['riigikord'] },
+    { key: 'õigused', label: '2. Põhiõigused, vabadused ja kohustused (PS II)', topics: ['õigused'] },
+    { key: 'organid', label: '3. Riigiorganid ja kohtud (PS IV–XIII)', topics: ['organid'] },
+    { key: 'kodakondsus', label: '4. Kodakondsuse seadus (KodS)', topics: ['kodakondsuse saamine', 'kodakondsuse kaotamine'] }
   ];
 
-  const TOPIC_LABEL_RU = {
-    'riigikord': 'Основы госстроя (riigikord)',
-    'õigused': 'Права и обязанности (õigused)',
-    'organid': 'Органы власти (organid)',
-    'kodakondsuse saamine': 'Получение гражданства (KodS)',
-    'kodakondsuse kaotamine': 'Утрата гражданства (KodS)'
+  const TOPIC_LABEL = {
+    'riigikord': 'Riigikord',
+    'õigused': 'Õigused ja kohustused',
+    'organid': 'Riigiorganid',
+    'kodakondsuse saamine': 'Kodakondsuse saamine (KodS)',
+    'kodakondsuse kaotamine': 'Kodakondsuse kaotamine (KodS)'
   };
 
   const MODE_LABEL = {
     'harno': 'Harno',
-    'random': 'Рандом',
-    'weak': 'Ошибки'
+    'random': 'Juhuslik',
+    'weak': 'Nõrgad kohad'
   };
 
   let BANK = [];
@@ -623,7 +623,7 @@ button.choice:disabled{cursor:default}
   function fmtDate(iso){
     try {
       const d = new Date(iso);
-      return d.toLocaleString('ru-RU', {
+      return d.toLocaleString('et-EE', {
         day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
       });
     } catch(e){ return iso || '—'; }
@@ -817,7 +817,7 @@ button.choice:disabled{cursor:default}
     $('badgeWeak').textContent = String(weakCount);
     $('badgeAll').textContent = String(BANK.length);
     const inCount = BANK.filter(q => q.scope === 'in').length;
-    $('bankInfo').textContent = 'Банк: ' + BANK.length + ' вопросов (' + inCount + ' в скоупе Harno)';
+    $('bankInfo').textContent = 'Pank: ' + BANK.length + ' küsimust (' + inCount + ' Harno skoobis)';
   }
 
   function renderHome(){
@@ -832,9 +832,9 @@ button.choice:disabled{cursor:default}
       const answeredCount = activeExam.items.filter(it => it.chosen != null).length;
       const modeLbl = MODE_LABEL[activeExam.mode] || activeExam.mode;
       const timeInfo = activeExam.timed
-        ? 'осталось ' + fmtDuration(Math.max(0, EXAM_TIME_MS - (activeExam.elapsedMs || 0)))
-        : 'прошло ' + fmtDuration(activeExam.elapsedMs || 0);
-      $('resumeInfo').textContent = modeLbl + ' · отвечено ' + answeredCount + ' из ' + EXAM_LEN + ' · ' + timeInfo;
+        ? 'jäänud ' + fmtDuration(Math.max(0, EXAM_TIME_MS - (activeExam.elapsedMs || 0)))
+        : 'kulunud ' + fmtDuration(activeExam.elapsedMs || 0);
+      $('resumeInfo').textContent = modeLbl + ' · vastatud ' + answeredCount + ' / ' + EXAM_LEN + ' · ' + timeInfo;
       $('resumeBanner').classList.remove('hide');
     } else {
       $('resumeBanner').classList.add('hide');
@@ -878,9 +878,9 @@ button.choice:disabled{cursor:default}
       const sign = diff > 0 ? '+' : '';
       const cls = diff >= 0.4 ? 'trend-up' : (diff <= -0.4 ? 'trend-down' : 'trend-flat');
       const arrow = diff >= 0.4 ? '↗' : (diff <= -0.4 ? '↘' : '→');
-      const note = win === 1 ? 'к прошлому тесту' : ('последние ' + win + ' vs пред. ' + win);
+      const note = win === 1 ? 'võrreldes eelmise testiga' : ('viimased ' + win + ' vs eelmised ' + win);
       trendHtml = '<span class="trend-pill ' + cls + '" title="' + escapeHtml(note) + '">'
-        + arrow + ' ' + sign + diff.toFixed(1) + ' балла (' + note + ')</span>';
+        + arrow + ' ' + sign + diff.toFixed(1) + ' punkti (' + note + ')</span>';
     }
     $('trendBadge').innerHTML = trendHtml;
 
@@ -890,28 +890,28 @@ button.choice:disabled{cursor:default}
 
     $('kpiGrid').innerHTML = [
       {
-        label: 'Пройдено тестов',
+        label: 'Tehtud teste',
         val: String(n),
         cls: '',
-        sub: 'Охвачено ' + seenIds.size + ' / ' + BANK.length + ' вопр.'
+        sub: 'Läbitud ' + seenIds.size + ' / ' + BANK.length + ' küsimust'
       },
       {
-        label: 'Сдано (≥18/24)',
+        label: 'Sooritatud (≥18/24)',
         val: passedN + ' / ' + n,
         cls: passRate >= 75 ? 'tone-ok' : (passRate >= 50 ? 'tone-warn' : 'tone-bad'),
-        sub: passRate + '% · серия: ' + streak
+        sub: passRate + '% · järjest: ' + streak
       },
       {
-        label: 'Средний балл',
+        label: 'Keskmine tulemus',
         val: avgScore.toFixed(1) + ' / 24',
         cls: avgScore >= PASS_SCORE ? 'tone-ok' : (avgScore >= 15 ? 'tone-warn' : 'tone-bad'),
-        sub: Math.round((avgScore / EXAM_LEN) * 100) + '% · лучший: ' + bestScore + '/24'
+        sub: Math.round((avgScore / EXAM_LEN) * 100) + '% · parim: ' + bestScore + '/24'
       },
       {
-        label: 'Среднее время',
+        label: 'Keskmine aeg',
         val: fmtDuration(avgMs),
         cls: avgMs <= EXAM_TIME_MS ? '' : 'tone-bad',
-        sub: 'Лимит Harno: 45:00'
+        sub: 'Harno piirang: 45:00'
       }
     ].map(k =>
       '<div class="kpi">'
@@ -981,7 +981,7 @@ button.choice:disabled{cursor:default}
       const num = startNum + i;
       const color = a.passed ? '#2ecc71' : '#e74c3c';
       svg += '<circle class="chart-point" data-attempt-id="' + escapeHtml(a.id) + '" cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="4.8" fill="' + color + '" stroke="#0f1419" stroke-width="1.6">'
-        + '<title>Тест #' + num + ' (' + fmtDate(a.finishedAt) + '): ' + a.score + '/24 (' + Math.round(a.score / EXAM_LEN * 100) + '%) · ' + fmtDuration(a.durationMs) + '</title></circle>';
+        + '<title>Test #' + num + ' (' + fmtDate(a.finishedAt) + '): ' + a.score + '/24 (' + Math.round(a.score / EXAM_LEN * 100) + '%) · ' + fmtDuration(a.durationMs) + '</title></circle>';
       if(i === 0 || i === slice.length - 1 || i % labelStep === 0){
         svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle" fill="#8b9bb0" font-size="10.5">#' + num + '</text>';
       }
@@ -1043,12 +1043,12 @@ button.choice:disabled{cursor:default}
         '<tr class="clickable" data-attempt-id="' + escapeHtml(a.id) + '">'
         + '<td class="muted">#' + (i + 1) + '</td>'
         + '<td>' + escapeHtml(fmtDate(a.finishedAt)) + '</td>'
-        + '<td><span class="pill neutral">' + escapeHtml(MODE_LABEL[a.mode] || a.mode) + (a.style === 'practice' ? ' · трен.' : '') + '</span></td>'
+        + '<td><span class="pill neutral">' + escapeHtml(MODE_LABEL[a.mode] || a.mode) + (a.style === 'practice' ? ' · harj.' : '') + '</span></td>'
         + '<td class="num"><b>' + a.score + '/' + a.total + '</b> <span class="muted">(' + pct + '%)</span></td>'
-        + '<td><span class="pill ' + (a.passed ? 'pass' : 'fail') + '">' + (a.passed ? 'Сдан' : 'Не сдан') + '</span></td>'
+        + '<td><span class="pill ' + (a.passed ? 'pass' : 'fail') + '">' + (a.passed ? 'Sooritatud' : 'Ei sooritatud') + '</span></td>'
         + '<td class="num muted">' + fmtDuration(a.durationMs) + '</td>'
         + '<td class="num">' + deltaHtml + '</td>'
-        + '<td class="num"><button class="btn btn-ghost btn-sm" data-open-id="' + escapeHtml(a.id) + '">Разбор</button></td>'
+        + '<td class="num"><button class="btn btn-ghost btn-sm" data-open-id="' + escapeHtml(a.id) + '">Analüüs</button></td>'
         + '</tr>'
       );
     }
@@ -1074,8 +1074,8 @@ button.choice:disabled{cursor:default}
     saveActive();
     $('pauseOverlay').classList.add('hide');
     $('confirmOverlay').classList.add('hide');
-    $('examTitle').textContent = 'Пробный экзамен · ' + (MODE_LABEL[activeExam.mode] || activeExam.mode)
-      + (activeExam.style === 'practice' ? ' (с разбором)' : '');
+    $('examTitle').textContent = 'Proovieksam · ' + (MODE_LABEL[activeExam.mode] || activeExam.mode)
+      + (activeExam.style === 'practice' ? ' (kohese kontrolliga)' : '');
     showView('exam');
     renderExamQuestion();
     startTimer();
@@ -1124,7 +1124,7 @@ button.choice:disabled{cursor:default}
   function renderQuestionGrid(){
     const isPractice = activeExam.style === 'practice';
     const answeredN = activeExam.items.filter(it => it.chosen != null).length;
-    $('examProgressText').textContent = 'Отвечено: ' + answeredN + ' из ' + EXAM_LEN;
+    $('examProgressText').textContent = 'Vastatud: ' + answeredN + ' / ' + EXAM_LEN;
 
     $('qGrid').innerHTML = activeExam.items.map((it, i) => {
       const q = BANK_BY_ID[it.qid];
@@ -1165,7 +1165,7 @@ button.choice:disabled{cursor:default}
       + rows
       + (q.ru_explain ? '<p class="explain">' + escapeHtml(q.ru_explain) + '</p>' : '')
       + (terms ? '<div class="terms">' + terms + '</div>' : '')
-      + (q.citation ? '<div class="cite">Закон: ' + escapeHtml(q.citation) + '</div>' : '');
+      + (q.citation ? '<div class="cite">Seadus: ' + escapeHtml(q.citation) + '</div>' : '');
   }
 
   function renderExamQuestion(){
@@ -1176,9 +1176,9 @@ button.choice:disabled{cursor:default}
 
     renderQuestionGrid();
 
-    const topicText = TOPIC_LABEL_RU[q.topic] || q.topic || '';
-    $('qBlockBadge').textContent = 'Вопрос ' + (activeExam.idx + 1) + ' из ' + EXAM_LEN + ' · ' + topicText;
-    $('flagBtn').textContent = item.flagged ? '★ Помечен' : '☆ Пометить';
+    const topicText = TOPIC_LABEL[q.topic] || q.topic || '';
+    $('qBlockBadge').textContent = 'Küsimus ' + (activeExam.idx + 1) + ' / ' + EXAM_LEN + ' · ' + topicText;
+    $('flagBtn').textContent = item.flagged ? '★ Märgitud' : '☆ Märgi';
     $('flagBtn').classList.toggle('btn-warn', !!item.flagged);
     $('flagBtn').classList.toggle('btn-ghost', !item.flagged);
 
@@ -1233,11 +1233,11 @@ button.choice:disabled{cursor:default}
     if(!activeExam) return;
     const unanswered = activeExam.items.filter(it => it.chosen == null).length;
     const flagged = activeExam.items.filter(it => it.flagged).length;
-    let msg = 'Все 24 вопроса отвечены. Проверить результаты и записать попытку в историю?';
+    let msg = 'Kõigile 24 küsimusele on vastatud. Kas kontrollida tulemust ja salvestada katse ajalukku?';
     if(unanswered > 0){
-      msg = 'Осталось неотвеченных вопросов: ' + unanswered + '. Неотвеченные засчитаются как ошибки. Всё равно сдать?';
+      msg = 'Vastamata küsimusi: ' + unanswered + '. Vastamata küsimused loetakse valeks. Kas esitada ikkagi?';
     } else if(flagged > 0){
-      msg = 'Все вопросы отвечены, но помечено флажком: ' + flagged + '. Сдать экзамен сейчас?';
+      msg = 'Kõigile küsimustele on vastatud, aga märgitud küsimusi on ' + flagged + '. Kas esitada eksam kohe?';
     }
     $('confirmText').textContent = msg;
     $('confirmOverlay').classList.remove('hide');
@@ -1283,7 +1283,7 @@ button.choice:disabled{cursor:default}
     $('pauseOverlay').classList.add('hide');
     $('confirmOverlay').classList.add('hide');
 
-    if(timedOut) showToast('Время вышло (45:00) — экзамен завершён автоматически');
+    if(timedOut) showToast('Aeg sai otsa (45:00), eksam lõpetati automaatselt');
     openAttemptReview(attempt.id);
   }
 
@@ -1303,7 +1303,7 @@ button.choice:disabled{cursor:default}
       const prevAvg = prevSlice.reduce((s, a) => s + a.score, 0) / prevSlice.length;
       const diff = att.score - prevAvg;
       const sign = diff >= 0 ? '+' : '';
-      compText = ' · ' + sign + diff.toFixed(1) + ' к прежнему среднему (' + prevAvg.toFixed(1) + ')';
+      compText = ' · ' + sign + diff.toFixed(1) + ' võrreldes varasema keskmisega (' + prevAvg.toFixed(1) + ')';
     }
 
     const hero = $('resultHero');
@@ -1311,17 +1311,17 @@ button.choice:disabled{cursor:default}
     hero.innerHTML =
       '<div>'
       + '<div class="result-status ' + (att.passed ? 'tone-ok' : 'tone-bad') + '">'
-      + (att.passed ? '✓ ЭКЗАМЕН СДАН' : '✗ НЕ СДАН') + '</div>'
-      + '<div class="small muted">Тест #' + (idx + 1) + ' · ' + escapeHtml(fmtDate(att.finishedAt))
-      + ' · время ' + fmtDuration(att.durationMs) + escapeHtml(compText) + '</div>'
-      + (att.timedOut ? '<div class="xs tone-warn" style="margin-top:4px">Завершён по истечении 45 минут</div>' : '')
+      + (att.passed ? '✓ EKSAM SOORITATUD' : '✗ EKSAM EI OLE SOORITATUD') + '</div>'
+      + '<div class="small muted">Test #' + (idx + 1) + ' · ' + escapeHtml(fmtDate(att.finishedAt))
+      + ' · aeg ' + fmtDuration(att.durationMs) + escapeHtml(compText) + '</div>'
+      + (att.timedOut ? '<div class="xs tone-warn" style="margin-top:4px">Lõpetati automaatselt 45 minuti möödudes</div>' : '')
       + '</div>'
       + '<div style="text-align:right">'
       + '<div class="result-score ' + (att.passed ? 'tone-ok' : 'tone-bad') + '">' + att.score + ' / ' + att.total + '</div>'
-      + '<div class="small muted">' + pct + '% (порог 18 / 24 · 75%)</div>'
+      + '<div class="small muted">' + pct + '% (lävend 18 / 24 · 75%)</div>'
       + '</div>';
 
-    $('resultMeta').textContent = (MODE_LABEL[att.mode] || att.mode) + (att.style === 'practice' ? ' · тренировка' : ' · экзамен');
+    $('resultMeta').textContent = (MODE_LABEL[att.mode] || att.mode) + (att.style === 'practice' ? ' · harjutus' : ' · eksam');
     renderTopicBars([att], $('resultTopics'));
 
     $('cntWrong').textContent = String(wrongCount);
@@ -1347,7 +1347,7 @@ button.choice:disabled{cursor:default}
       });
 
     if(!filtered.length){
-      $('reviewList').innerHTML = '<p class="muted small" style="margin:8px 0">В этой категории вопросов нет.</p>';
+      $('reviewList').innerHTML = '<p class="muted small" style="margin:8px 0">Selles valikus küsimusi pole.</p>';
       return;
     }
 
@@ -1355,14 +1355,14 @@ button.choice:disabled{cursor:default}
       const q = BANK_BY_ID[it.qid];
       if(!q) return '';
       const statusPill = it.ok
-        ? '<span class="pill pass">Верно</span>'
-        : '<span class="pill fail">' + (it.chosen == null ? 'Не отвечено' : 'Ошибка') + '</span>';
+        ? '<span class="pill pass">Õige</span>'
+        : '<span class="pill fail">' + (it.chosen == null ? 'Vastamata' : 'Vale') + '</span>';
       const chosenLine = !it.ok && it.chosen != null
-        ? '<div class="xs tone-bad" style="margin-bottom:6px">Твой ответ: <b>' + escapeHtml(it.chosen) + '</b></div>'
+        ? '<div class="xs tone-bad" style="margin-bottom:6px">Sinu vastus: <b>' + escapeHtml(it.chosen) + '</b></div>'
         : '';
       return '<article class="review-item ' + (it.ok ? 'is-ok' : 'is-wrong') + '">'
         + '<div class="review-head">'
-        + '<span class="muted"><b>#' + num + '</b> · ' + escapeHtml(TOPIC_LABEL_RU[q.topic] || q.topic) + '</span>'
+        + '<span class="muted"><b>#' + num + '</b> · ' + escapeHtml(TOPIC_LABEL[q.topic] || q.topic) + '</span>'
         + statusPill
         + '</div>'
         + '<div style="font-weight:650;margin-bottom:8px;font-size:1.02rem">' + formatStem(q.question) + '</div>'
@@ -1384,7 +1384,7 @@ button.choice:disabled{cursor:default}
     document.body.appendChild(a);
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
-    showToast('История сохранена в JSON');
+    showToast('Ajalugu salvestati JSON-failina');
   }
 
   function sanitizeAttempt(raw){
@@ -1426,7 +1426,7 @@ button.choice:disabled{cursor:default}
     reader.onload = () => {
       try {
         const parsed = JSON.parse(String(reader.result || ''));
-        if(!parsed || !Array.isArray(parsed.attempts)) throw new Error('Неверный формат файла');
+        if(!parsed || !Array.isArray(parsed.attempts)) throw new Error('Vale failivorming');
         const byId = new Map();
         historyData.attempts.forEach(a => byId.set(a.id, a));
         let added = 0;
@@ -1442,9 +1442,9 @@ button.choice:disabled{cursor:default}
         );
         saveHistory();
         renderHome();
-        showToast('Импортировано новых тестов: ' + added);
+        showToast('Imporditud uusi teste: ' + added);
       } catch(e){
-        showToast('Ошибка импорта: ' + (e.message || 'неверный JSON'));
+        showToast('Importimine ebaõnnestus: ' + (e.message || 'vigane JSON'));
       }
     };
     reader.readAsText(file);
@@ -1485,7 +1485,7 @@ button.choice:disabled{cursor:default}
     $('startExamBtn').addEventListener('click', () => startNewExam(prefs.mode));
     $('resumeActiveBtn').addEventListener('click', () => enterExamView());
     $('discardActiveBtn').addEventListener('click', () => {
-      if(confirm('Удалить незавершённый экзамен?')){
+      if(confirm('Kas kustutada pooleli eksam?')){
         activeExam = null;
         saveActive();
         renderHome();
@@ -1589,11 +1589,11 @@ button.choice:disabled{cursor:default}
       if(f) importHistoryFile(f);
     });
     $('clearHistoryBtn').addEventListener('click', () => {
-      if(confirm('Удалить всю историю пройденных экзаменов? Это действие нельзя отменить.')){
+      if(confirm('Kas kustutada kogu eksamite ajalugu? Seda ei saa tagasi võtta.')){
         historyData = { version: 1, attempts: [] };
         saveHistory();
         renderHome();
-        showToast('История очищена');
+        showToast('Ajalugu tühjendatud');
       }
     });
 
@@ -1653,7 +1653,7 @@ button.choice:disabled{cursor:default}
         const res = await fetch('./data/drill-bank-quality-v3.json');
         BANK = await res.json();
       } catch(e){
-        $('bankInfo').textContent = 'Ошибка загрузки банка вопросов';
+        $('bankInfo').textContent = 'Küsimustepanga laadimine ebaõnnestus';
         $('startExamBtn').disabled = true;
         return;
       }
